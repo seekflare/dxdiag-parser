@@ -1,0 +1,48 @@
+{
+  "name": "dxdiag-parser",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser and Node.js parser for Windows DxDiag.txt hardware reports (UTF-16/UTF-8, dual-GPU detection, dedicated vs. shared VRAM, and storage free space).",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dxdiag",
+    "dxdiag-parser",
+    "windows",
+    "pc-specs",
+    "hardware",
+    "gpu",
+    "vram",
+    "browser",
+    "zero-dependency",
+    "privacy"
+  ],
+  "author": "seekflare",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seekflare/dxdiag-parser.git"
+  },
+  "homepage": "https://seekflare.github.io/dxdiag-parser/",
+  "bugs": {
+    "url": "https://github.com/seekflare/dxdiag-parser/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

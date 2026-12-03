@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dxdiag-parser — Browser &amp; Node.js Windows DxDiag.txt Parser</title>
+  <meta name="description" content="Zero-dependency JavaScript parser for Windows DxDiag.txt hardware reports. Test UTF-16/UTF-8 parsing, dual-GPU detection, dedicated VRAM, and drive free space locally in your browser.">
+  <link rel="canonical" href="https://seekflare.github.io/dxdiag-parser/">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">dxdiag-parser</a>
+      <nav class="nav" aria-label="Links">
+        <a href="https://caniplayleonida.com/">Can I Run Leonida</a>
+        <a href="https://github.com/seekflare/dxdiag-parser">GitHub Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Zero-dependency ESM · Browser &amp; Node.js</p>
+      <h1>Parse Windows <code>DxDiag.txt</code> locally in the browser</h1>
+      <p class="lead">
+        Extract CPU, 64-bit Windows OS, system RAM, dual-GPU adapters (prioritizing discrete GPUs), dedicated vs. shared VRAM, and largest free drive space—completely inside browser memory with zero file uploads.
+      </p>
+      <p class="prod-note">
+        Built for <a href="https://caniplayleonida.com/">Can I Run Leonida</a>, a free browser-only PC hardware checker comparing desktop and gaming laptop specs locally without installs or WebGL fingerprinting.
+      </p>
+    </section>
+
+    <section class="panel" aria-labelledby="demo-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="demo-heading">Interactive Local Parser Demo</h2>
+          <p class="muted">Select a Windows <code>DxDiag.txt</code> file (UTF-16 or UTF-8) or load the bundled dual-GPU sample. Nothing leaves your tab.</p>
+        </div>
+        <div class="actions">
+          <label class="btn btn-primary" for="dxdiag-file">
+            Import DxDiag.txt
+            <input id="dxdiag-file" type="file" accept=".txt,text/plain" hidden>
+          </label>
+          <button type="button" class="btn" id="load-sample">Load sample</button>
+          <button type="button" class="btn btn-ghost" id="clear-demo">Clear</button>
+        </div>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">
+        Ready. Press <code>Win + R</code>, run <code>dxdiag</code>, click <strong>Save All Information…</strong>, and import the text file—or click <strong>Load sample</strong>.
+      </p>
+
+      <div class="summary-grid" id="summary-grid" hidden>
+        <div class="metric">
+          <span class="metric-label">CPU</span>
+          <strong class="metric-value" id="out-cpu">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Primary GPU</span>
+          <strong class="metric-value" id="out-gpu">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Dedicated VRAM</span>
+          <strong class="metric-value" id="out-vram">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">System RAM</span>
+          <strong class="metric-value" id="out-ram">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Operating System</span>
+          <strong class="metric-value" id="out-os">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Largest Free Drive</span>
+          <strong class="metric-value" id="out-storage">—</strong>
+        </div>
+      </div>
+
+      <div class="json-block">
+        <div class="json-head">
+          <span>Parsed JSON Output</span>
+          <button type="button" class="btn btn-sm" id="copy-json" hidden>Copy JSON</button>
+        </div>
+        <pre id="json-output"><code>// Import a DxDiag.txt file or click "Load sample" to inspect parsed output.</code></pre>
+      </div>
+    </section>
+
+    <section class="callout" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Need a full desktop &amp; laptop PC hardware comparison?</h2>
+      <p>
+        This page shows the raw structured hardware data returned by <code>dxdiag-parser</code>. To grade your desktop or gaming laptop specs against an unofficial Xbox Series X-aligned baseline (with 3-tier laptop TGP notes and 6-point bottleneck checks), use <a href="https://caniplayleonida.com/">Can I Run Leonida</a>—100% free, unlimited, and browser-only.
+      </p>
+    </section>
+
+    <section class="docs" aria-labelledby="why-heading">
+      <h2 id="why-heading">Why local <code>DxDiag.txt</code> parsing beats WebGL probes</h2>
+      <ul>
+        <li><strong>No 8 GB RAM cap:</strong> Browsers clamp <code>navigator.deviceMemory</code> at 8 GB even on 16 GB or 32 GB machines; <code>DxDiag.txt</code> reports exact installed memory.</li>
+        <li><strong>Honest dual-GPU detection:</strong> Separates integrated graphics (such as Intel Iris Xe, Arc 140T, or Radeon 780M/890M) from discrete NVIDIA, AMD, or Intel Arc GPUs and distinguishes dedicated VRAM from shared system RAM.</li>
+        <li><strong>Zero executables &amp; zero uploads:</strong> Runs in client-side memory via <code>TextDecoder</code> and standard regex section extraction, dropping machine names and personal identifiers automatically.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>MIT Licensed · Zero dependencies · Client-side only</span>
+      <div class="footer-links">
+        <a href="https://caniplayleonida.com/">Can I Run Leonida PC Checker</a>
+        <a href="https://github.com/seekflare/dxdiag-parser">Source on GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
