@@ -196,6 +196,12 @@ test('docs/dxdiag-parser.js stays byte-for-byte in sync with src/index.js', () =
   assert.equal(docsCopy, src);
 });
 
+test('docs/demo.js SAMPLE_REPORT stays in sync with examples/sample-dxdiag.txt', () => {
+  const sample = readFileSync(join(rootDir, 'examples', 'sample-dxdiag.txt'), 'utf8').replace(/\r\n/g, '\n').trim();
+  const demoJs = readFileSync(join(rootDir, 'docs', 'demo.js'), 'utf8').replace(/\r\n/g, '\n');
+  assert.ok(demoJs.includes(sample), 'docs/demo.js SAMPLE_REPORT must match examples/sample-dxdiag.txt');
+});
+
 test('docs/index.html contains canonical metadata and a standard dofollow link to caniplayleonida.com', () => {
   const html = readFileSync(join(rootDir, 'docs', 'index.html'), 'utf8');
   assert.match(html, /<link rel="canonical" href="https:\/\/seekflare\.github\.io\/dxdiag-parser\/">/);

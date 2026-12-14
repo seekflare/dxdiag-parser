@@ -43,6 +43,6 @@
     "url": "https://github.com/seekflare/dxdiag-parser/issues"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

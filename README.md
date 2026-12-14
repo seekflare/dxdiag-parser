@@ -3,7 +3,7 @@
 [![CI](https://github.com/seekflare/dxdiag-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/seekflare/dxdiag-parser/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Zero-dependency JavaScript / ESM parser for Windows `DxDiag.txt` hardware reports. Works identically in modern browsers and Node.js (`>=18`) with full TypeScript declarations.
+Zero-dependency JavaScript / ESM parser for Windows `DxDiag.txt` hardware reports. Works identically in modern browsers and Node.js (`>=20`) with full TypeScript declarations.
 
 ## Live Demo & Production Use
 
@@ -105,6 +105,10 @@ Parsing `examples/sample-dxdiag.txt` produces:
 | `isIntegratedGpu(name)` | Returns `true` for known integrated GPU families (Intel UHD/HD/Iris/Arc iGPU, AMD Vega/660M–890M, Microsoft Basic). |
 | `cleanCpu(value)` | Strips generation prefixes, trademarks, thread counts, clock speeds, and bundled iGPU suffixes from CPU strings. |
 | `modelKey(value, type)` | Normalizes CPU (`'cpu'`) or GPU (`'gpu'`) names into consistent lookup keys (handles `(Laptop)`, `Max-Q`, and VRAM capacity suffixes). |
+| `removeTrademark(value)` | Removes `®`, `™`, `(R)`, and `(TM)` trademark markers from hardware strings. |
+| `reportMemory(value)` | Converts a MB memory string from `DxDiag.txt` into GB (snapping to nominal integer GB when within `0.25 GB`). |
+| `extractSection(text, heading)` | Extracts the text body under a dashed `DxDiag.txt` section header (e.g. `Display Devices` or `Disk & DVD/CD-ROM Drives`). |
+| `parseSpaceGb(value, unit?)` | Converts a numeric storage value in `TB`, `GB`, or `MB` into normalized GB. |
 
 Full TypeScript types live in [`src/index.d.ts`](src/index.d.ts).
 

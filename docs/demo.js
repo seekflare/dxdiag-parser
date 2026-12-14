@@ -5,14 +5,20 @@ System Information
 ------------------
       Time of this report: 12/3/2026, 14:20:00
              Machine name: DEMO-LAPTOP
+               Machine Id: {00000000-0000-0000-0000-000000000000}
          Operating System: Windows 11 Home 64-bit (10.0, Build 26100)
+                 Language: English (Regional Setting: English)
+      System Manufacturer: Example Systems
+             System Model: Gaming Laptop 16
                 Processor: 13th Gen Intel(R) Core(TM) i7-13700H (20 CPUs), ~2.4GHz
                    Memory: 16384MB RAM
+      Available OS Memory: 16024MB RAM
 
 ---------------
 Display Devices
 ---------------
            Card name: Intel(R) Iris(R) Xe Graphics
+        Manufacturer: Intel Corporation
          Device Type: Full Device (POST)
       Display Memory: 8140 MB
     Dedicated Memory: 128 MB
@@ -20,10 +26,12 @@ Display Devices
  Hybrid Graphics GPU: Integrated
 
            Card name: Microsoft Basic Display Driver
+        Manufacturer: (Standard display types)
          Device Type: Render-Only Device
     Dedicated Memory: 0 MB
 
            Card name: NVIDIA GeForce RTX 4060 Laptop GPU
+        Manufacturer: NVIDIA
          Device Type: Full Device
       Display Memory: 16043 MB
     Dedicated Memory: 8031 MB
@@ -37,11 +45,13 @@ Disk & DVD/CD-ROM Drives
  Free Space: 118.4 GB
 Total Space: 476.9 GB
 File System: NTFS
+      Model: NVMe SSD 512GB
 
       Drive: D:
  Free Space: 512.2 GB
 Total Space: 953.8 GB
-File System: NTFS`;
+File System: NTFS
+      Model: NVMe SSD 1TB`;
 
 const fileInput = document.getElementById('dxdiag-file');
 const loadSampleBtn = document.getElementById('load-sample');
